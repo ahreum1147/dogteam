@@ -13,14 +13,14 @@ const storage = multer.diskStorage({
     cb(null, 'uploads/');
   },
   filename: (req, file, cb) => {
-    const uniqueName = Date.now() + path.extname(file.originalname);
-    cb(null, uniqueName);
+    const fileName = Date.now() + path.extname(file.originalname);
+    cb(null, fileName);
   }
 });
 
-const upload = multer({ storage });
+const uploadFile = multer({ storage });
 
-router.post('/', upload.array('img', 30), articleController.createArticle);
+router.post('/', uploadFile.array('img', 30), articleController.createArticle);
 router.post('/recommend', async (req, res) => {
   try {
     const { user_id, content } = req.body;
@@ -31,7 +31,7 @@ router.post('/recommend', async (req, res) => {
     res.status(500).json({ error: '추천 태그 조회 실패' });
   }
 });
-router.put('/:id', upload.array('img', 30), articleController.updateArticle);
+router.put('/:id', uploadFile.array('img', 30), articleController.updateArticle);
 router.delete('/:id', articleController.deleteArticle);
 router.get('/:id', articleController.getArticleById);
 router.get('/', articleController.getAllArticles);
